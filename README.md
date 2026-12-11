@@ -232,6 +232,33 @@ Access at `http://localhost:8000/admin`
 
 > **Tip:** The admin panel has a built-in visual guide with screenshots under the **Cookie Guide** tab.
 
+## 🔐 Login with Google (OAuth) — Alternative to Cookies
+
+Admin Dashboard → **Accounts** → **Method 2 — Login with Google** adds a Gemini
+account by signing in with Google, with no cookies to copy. It uses the standard
+Google OAuth 2.0 authorization-code flow with PKCE.
+
+**One-time setup (server owner only):**
+1. Go to Google Cloud Console → create/select a project → enable the **Generative Language API**.
+2. Configure the OAuth consent screen (External; add your Google email as a test user).
+3. Create Credentials → **OAuth client ID → Web application**, and add this authorized redirect URI: `https://<your-host>/auth/google/callback`
+4. Set the environment variables (or Fly secrets) and redeploy:
+   ```
+   GOOGLE_CLIENT_ID=...
+   GOOGLE_CLIENT_SECRET=...
+   GOOGLE_REDIRECT_URI=https://<your-host>/auth/google/callback
+   ```
+   Without these, the OAuth button shows the setup steps instead of a broken redirect, and paste-cookie accounts keep working.
+
+**How it works, honestly:** an OAuth access token cannot be turned into a
+`__Secure-1PSID` web cookie, so OAuth accounts call Gemini through the **official
+Generative Language API** (`Authorization: Bearer <access_token>`, refreshed
+automatically from the stored refresh token). The account appears in the same
+pool, can be tested / toggled / deleted like a cookie account, and works with
+`/v1/chat/completions` and `/v1/messages`. Web-only models (Gemini 3.x,
+Gemini 4 Argon, Orchestrator) are mapped to the closest official models
+(Gemini 2.5 Pro / 2.5 Flash).
+
 ## 🚢 One-Click Deploy
 
 ### Render (Recommended — Free)

@@ -85,6 +85,14 @@ class Settings(BaseSettings):
     min_request_jitter: float = 1.2
     max_request_jitter: float = 2.8
 
+    # Google OAuth (Login with Google -> official Gemini API)
+    # Created in Google Cloud Console: APIs & Services -> Credentials ->
+    # Create Credentials -> OAuth client ID (Web application).
+    # Empty by default: the OAuth button shows setup instructions instead.
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = ""
+
     # Config file path
     config_file: str = "./config.yaml"
 
@@ -127,6 +135,14 @@ class Settings(BaseSettings):
             self.min_request_jitter = float(gemini_cfg["min_request_jitter"])
         if "MAX_REQUEST_JITTER" not in os.environ and "max_request_jitter" in gemini_cfg:
             self.max_request_jitter = float(gemini_cfg["max_request_jitter"])
+
+        google_cfg = self._yaml_cfg.get("google_oauth", {})
+        if "GOOGLE_CLIENT_ID" not in os.environ and "client_id" in google_cfg:
+            self.google_client_id = str(google_cfg["client_id"])
+        if "GOOGLE_CLIENT_SECRET" not in os.environ and "client_secret" in google_cfg:
+            self.google_client_secret = str(google_cfg["client_secret"])
+        if "GOOGLE_REDIRECT_URI" not in os.environ and "redirect_uri" in google_cfg:
+            self.google_redirect_uri = str(google_cfg["redirect_uri"])
 
         self._load_models()
 

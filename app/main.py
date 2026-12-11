@@ -19,6 +19,7 @@ from app.database import get_all_provider_states, init_db
 from app.providers.gemini.cookie_refresh import cookie_refresh_loop
 from app.providers.registry import register_provider
 from app.routes.admin import router as admin_router
+from app.routes.google_oauth import router as google_oauth_router
 from app.routes.anthropic import router as anthropic_router
 from app.routes.openai import router as openai_router
 from app.routes.google_proxy import router as google_proxy_router
@@ -118,6 +119,7 @@ def create_app() -> FastAPI:
     app.include_router(anthropic_router)
     app.include_router(google_proxy_router)
     app.include_router(admin_router)
+    app.include_router(google_oauth_router)
 
     @app.get("/", include_in_schema=False)
     async def root():

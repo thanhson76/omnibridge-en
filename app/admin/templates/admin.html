@@ -197,7 +197,7 @@
         <!-- Add Account Card -->
         <div class="card">
           <div class="card-header">
-            <h3>Add New Account</h3>
+            <h3>Method 1 — Paste Cookies (Web Session)</h3>
           </div>
           <div class="form-group">
             <label for="acct-provider">Provider</label>
@@ -278,6 +278,37 @@
               <div style="font-size:1.8rem;font-weight:800" id="chatgpt-acct-count">0</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Method 2 — Login with Google (OAuth) -->
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <h3>Method 2 — Login with Google (OAuth, Official API)</h3>
+          <span class="badge badge-green" id="oauth-status-badge">Checking…</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7">
+          Sign in with Google — no cookies to copy. The account is saved to the pool and
+          calls Gemini through the <b>official Generative Language API</b>. Web-only models
+          (Gemini 3.x, Gemini 4 Argon, Orchestrator) are mapped to the closest official
+          models (Gemini 2.5 Pro / 2.5 Flash). The access token refreshes automatically;
+          if Google rejects it, just log in again here.
+        </p>
+        <div id="oauth-status" style="font-size:0.88rem;margin:0.5rem 0">Checking OAuth configuration…</div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center">
+          <a class="btn btn-primary" id="oauth-login-btn" href="/auth/google/login" style="text-decoration:none">Login with Google</a>
+          <button class="btn btn-secondary btn-sm" onclick="loadOAuthStatus()">Refresh status</button>
+        </div>
+        <div id="oauth-setup" style="display:none;margin-top:1rem;font-size:0.85rem;line-height:1.8;color:var(--text-secondary)">
+          <b style="color:var(--text-primary)">One-time setup (server owner only):</b>
+          <ol style="padding-left:1.2rem;margin-top:0.4rem">
+            <li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:var(--accent-secondary)">Google Cloud Console → Credentials</a> and create/select a project.</li>
+            <li>Enable the <b>Generative Language API</b> in the API Library.</li>
+            <li>Configure the OAuth consent screen (External; add your Google email as a test user).</li>
+            <li>Create Credentials → <b>OAuth client ID → Web application</b>, and add this authorized redirect URI:<br><code class="mono ltr" id="oauth-redirect-uri"></code></li>
+            <li>Set the Fly secrets, then redeploy:<br><code class="mono ltr">fly secrets set GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REDIRECT_URI=&lt;uri above&gt; -a omnibridge-bibo2222</code></li>
+          </ol>
+          <div>Paste-cookie accounts (Method 1) keep working without any of this.</div>
         </div>
       </div>
 
@@ -801,7 +832,7 @@ function showPage(pageId) {
   });
 
   if (pageId === 'dashboard') loadDashboard();
-  if (pageId === 'accounts')  loadAccounts();
+  if (pageId === 'accounts')  { loadAccounts(); loadOAuthStatus(); }
   if (pageId === 'apikeys')   loadKeys();
   if (pageId === 'integration') loadKeys();
   if (pageId === 'playground') loadPlaygroundModels();
@@ -905,6 +936,29 @@ async function toggleProvider(provider) {
 }
 
 // ── Accounts ──
+async function loadOAuthStatus() {
+  const statusEl = $('oauth-status'), badgeEl = $('oauth-status-badge');
+  const btnEl = $('oauth-login-btn'), setupEl = $('oauth-setup');
+  try {
+    const res = await apiCall('GET', '/admin/api/oauth/google/status');
+    if (!res.ok) return;
+    const d = await res.json();
+    if (d.configured) {
+      if (statusEl) statusEl.textContent = 'OAuth is configured. ' + (d.note || '');
+      if (badgeEl) { badgeEl.textContent = 'Ready'; badgeEl.className = 'badge badge-green'; }
+      if (btnEl) { btnEl.style.pointerEvents = ''; btnEl.style.opacity = ''; }
+      if (setupEl) setupEl.style.display = 'none';
+    } else {
+      if (statusEl) statusEl.textContent = 'OAuth is not configured yet — follow the setup steps below, or use Method 1 (paste cookies).';
+      if (badgeEl) { badgeEl.textContent = 'Setup needed'; badgeEl.className = 'badge badge-red'; }
+      if (btnEl) { btnEl.style.pointerEvents = 'none'; btnEl.style.opacity = '0.5'; }
+      if (setupEl) setupEl.style.display = 'block';
+      const uriEl = $('oauth-redirect-uri');
+      if (uriEl) uriEl.textContent = d.redirect_uri || '';
+    }
+  } catch(e) { console.error(e); }
+}
+
 function onProviderSelectChange() {
   const p = $('acct-provider').value;
   $('cred-gemini').style.display   = p === 'gemini' ? 'block' : 'none';
@@ -915,7 +969,10 @@ function onProviderSelectChange() {
 async function editAccount(id) {
   const acct = (window._accountsCache || []).find(a => a.id === id);
   if (!acct) return;
-  
+  const isOAuth = acct.credentials_masked && Object.keys(acct.credentials_masked).some(k => k.indexOf('oauth_') === 0);
+  if (isOAuth) {
+    toast('This is a Google OAuth account — refresh it with "Login with Google" instead of editing cookies. You can still rename it below, but saving without a __Secure-1PSID cookie will fail.', 'info');
+  }
   $('acct-provider').value = acct.provider;
   onProviderSelectChange();
   $('acct-label').value = acct.label || '';
@@ -1007,9 +1064,10 @@ async function loadAccounts() {
       if (a.provider === 'gemini') gCount++;
       if (a.provider === 'deepseek') dsCount++;
       if (a.provider === 'chatgpt') cgpCount++;
+      const isOAuth = a.credentials_masked && Object.keys(a.credentials_masked).some(k => k.indexOf('oauth_') === 0);
       return `<tr>
         <td>${a.id}</td>
-        <td><span class="badge badge-blue">${a.provider}</span></td>
+        <td><span class="badge badge-blue">${a.provider}</span>${isOAuth ? ' <span class="badge badge-green">OAuth</span>' : ''}</td>
         <td>${a.label||'-'}</td>
         <td>${a.enabled ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-red">Inactive</span>'}</td>
         <td>${a.fail_count||0}</td>
@@ -1345,6 +1403,17 @@ window.addEventListener('DOMContentLoaded', () => {
   if(intBaseUrlEl) intBaseUrlEl.textContent = baseUrl;
 
   checkAuth();
+
+  // Result of a Google OAuth login redirect (?oauth=success|error&message=...)
+  try {
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get('oauth')) {
+      const msg = qp.get('message') || (qp.get('oauth') === 'success' ? 'Google account added.' : 'Google sign-in failed.');
+      toast(msg, qp.get('oauth') === 'success' ? 'success' : 'error');
+      if (qp.get('oauth') === 'success') showPage('accounts');
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  } catch(e) { console.error(e); }
 
   [$('login-user'), $('login-pass')].forEach(el => {
     if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });

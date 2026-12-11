@@ -14,6 +14,7 @@ import uuid
 from typing import Any, AsyncGenerator, Dict, List, Optional, Union
 
 import base64
+import os
 import random
 import time
 import httpx
@@ -35,6 +36,48 @@ def _map_api_model_id(model_id: str) -> str:
         "gemini-3.5-flash-lite": "gemini-1.5-flash-8b-latest",
     }
     return mapping.get(model_id, model_id)
+
+
+def _is_oauth_credentials(credentials: Dict[str, Any]) -> bool:
+    """True for accounts added via Login with Google (OAuth).
+
+    These accounts have no __Secure-1PSID cookie at all, so they can
+    never use the web-session path — they must go through the official
+    Generative Language API with a Bearer access token.
+    """
+    from app.oauth_google import is_oauth_credentials
+
+    return is_oauth_credentials(credentials)
+
+
+def _map_official_model_id(model_id: str) -> str:
+    """Map any internal model id to a real official-API model id.
+
+    OAuth accounts only exist on the official API, so web-only ids
+    (gemini-3.x / 4.x / Argon / orchestrator / extended-thinking) have
+    no official counterpart and are mapped to the closest real model
+    instead of being sent verbatim (which would 404).
+    """
+    target = _MODEL_ALIASES.get(model_id, model_id)
+    official = {
+        "gemini-2.5-pro",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-thinking-exp",
+        "gemini-2.0-pro-exp",
+        "gemini-1.5-pro",
+        "gemini-1.5-flash",
+        "gemini-1.5-flash-8b",
+        "gemini-exp-1206",
+    }
+    if target in official:
+        return target
+    low = target.lower()
+    if "pro" in low or "argon" in low or "orchestrator" in low or "extended" in low:
+        return "gemini-2.5-pro"
+    if "8b" in low or "lite" in low:
+        return "gemini-1.5-flash-8b"
+    return "gemini-2.5-flash"
 
 # ── Gemini web API endpoints ──────────────────────────────────────────────────
 _GENERATE_URL = (
@@ -440,19 +483,30 @@ class GeminiEngine(AbstractProvider):
         account_id: int,
         credentials: Dict[str, Any],
     ) -> AsyncGenerator[str, None]:
-        api_key = (
-            credentials.get("api_key")
-            or os.environ.get("GEMINI_API_KEY")
-            or os.environ.get("GOOGLE_API_KEY")
-        )
-        if not api_key:
-            raise ProviderError(
-                "To send and process images (Vision), please get a free Gemini API Key from aistudio.google.com and enter it in the GEMINI_API_KEY environment variable or in the account in the admin panel.", 
-                status_code=400
-            )
+        # OAuth accounts (Login with Google) use a Bearer access token;
+        # API-key accounts (AI Studio key) use ?key=. Both call the same
+        # official Generative Language API endpoint.
+        headers: Dict[str, str] = {"Content-Type": "application/json"}
+        if _is_oauth_credentials(credentials):
+            from app.oauth_google import get_valid_access_token
 
-        model_name = _map_api_model_id(request.model_id)
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:streamGenerateContent?key={api_key}&alt=sse"
+            access_token = await get_valid_access_token(credentials, account_id)
+            headers["Authorization"] = f"Bearer {access_token}"
+            model_name = _map_official_model_id(request.model_id)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:streamGenerateContent?alt=sse"
+        else:
+            api_key = (
+                credentials.get("api_key")
+                or os.environ.get("GEMINI_API_KEY")
+                or os.environ.get("GOOGLE_API_KEY")
+            )
+            if not api_key:
+                raise ProviderError(
+                    "To send and process images (Vision), please get a free Gemini API Key from aistudio.google.com and enter it in the GEMINI_API_KEY environment variable or in the account in the admin panel.",
+                    status_code=400
+                )
+            model_name = _map_api_model_id(request.model_id)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:streamGenerateContent?key={api_key}&alt=sse"
 
         payload = await self._build_api_payload(request)
 
@@ -461,13 +515,18 @@ class GeminiEngine(AbstractProvider):
                 resp = await client.post(
                     url,
                     json=payload,
-                    headers={"Content-Type": "application/json"},
+                    headers=headers,
                     stream=True,
                 )
 
                 if resp.status_code == 400:
                     raise ProviderError(f"Bad Request: {resp.text}", retry=False)
                 elif resp.status_code in (401, 403):
+                    if _is_oauth_credentials(credentials):
+                        raise AuthError(
+                            f"Google OAuth token rejected for account #{account_id}. "
+                            "Please log in with Google again in the admin panel."
+                        )
                     raise AuthError(f"Invalid or unauthorized API Key for account #{account_id}")
                 elif resp.status_code == 429:
                     raise RateLimitError(f"Rate limited on Official API for account #{account_id}")
@@ -533,8 +592,11 @@ class GeminiEngine(AbstractProvider):
         account_id: int,
         credentials: Dict[str, Any],
     ) -> AsyncGenerator[str, None]:
+        # OAuth accounts have no web-session cookie, so every request
+        # (text or images) goes through the official API. Cookie accounts
+        # only use the official API for images, as before.
         has_images = any(getattr(m, "images", None) for m in request.messages)
-        if has_images:
+        if has_images or _is_oauth_credentials(credentials):
             async for chunk in self._stream_chat_official_api(request, account_id, credentials):
                 yield chunk
             return
@@ -717,6 +779,10 @@ class GeminiEngine(AbstractProvider):
 
     async def validate(self, credentials: Dict[str, Any]) -> bool:
         """Test Gemini credentials with AT token extraction from main page."""
+        if _is_oauth_credentials(credentials):
+            from app.oauth_google import validate_oauth_credentials
+
+            return await validate_oauth_credentials(credentials)
         try:
             async with AsyncSession(impersonate="chrome120") as session:
                 at_token, _, _ = await self._get_session_tokens(session, credentials, account_id=0)
