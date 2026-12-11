@@ -283,7 +283,7 @@ async def test_account(account_id: int, request: Request):
     try:
         valid = await pool.engine.validate(acct["credentials"])
         if not valid:
-            return {"success": False, "account_id": account_id, "error": "توکن یا کوکی‌های این اکانت نامعتبر است یا انقضا یافته است."}
+            return {"success": False, "account_id": account_id, "error": "This account's token or cookies are invalid or expired."}
         return {"success": True, "account_id": account_id}
     except ProviderError as e:
         return {"success": False, "account_id": account_id, "error": str(e)}

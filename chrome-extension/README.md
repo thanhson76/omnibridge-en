@@ -1,28 +1,28 @@
 # ⚡ OmniBridge Gemini Auto-Sync Chrome Extension
 
-افزونه اختصاصی Google Chrome برای استخراج خودکار و ارسال بدون وقفه کوکی‌های `__Secure-1PSID` و `__Secure-1PSIDTS` به پراکسی OmniBridge.
+A dedicated Google Chrome extension that automatically extracts and continuously sends the `__Secure-1PSID` and `__Secure-1PSIDTS` cookies to the OmniBridge proxy.
 
 ---
 
-## 🎯 قابلیت‌ها
-* **ضد سوختن سشن:** به محض تغییر کوکی‌های چرخشی توسط گوگل در پس‌زمینه، کوکی جدید را در کسری از ثانیه به سرور Render شما ارسال می‌کند.
-* **سینک خودکار دوره‌ای:** هر ۱۵ دقیقه بررسی می‌کند که ارتباط سرور و کوکی‌ها معتبر باشند.
-* **رابط کاربری مدرن شیشه‌ای (Dark Glassmorphism):** نمایش وضعیت کوکی‌های مرورگر، آدرس سرور و زمان آخرین همگام‌سازی.
-* **پشتیبانی دوگانه:** هم جمنای و هم ChatGPT را شناسایی و سینک می‌کند.
+## 🎯 Features
+* **Anti session-burn:** As soon as Google rotates the cookies in the background, the new cookie is sent to your server within a fraction of a second.
+* **Periodic auto-sync:** Every 15 minutes it checks that the server connection and the cookies are still valid.
+* **Modern glassmorphism UI (Dark Glassmorphism):** Shows browser cookie status, server address, and last sync time.
+* **Dual support:** Detects and syncs both Gemini and ChatGPT.
 
 ---
 
-## 🚀 نحوه نصب در کروم (۳۰ ثانیه)
+## 🚀 Install in Chrome (30 seconds)
 
-1. مرورگر **Google Chrome** را باز کنید.
-2. در نوار آدرس وارد کنید:
+1. Open **Google Chrome**.
+2. In the address bar, enter:
    ```text
    chrome://extensions
    ```
-3. از بالا سمت راست، گزینه **Developer mode** را روشن کنید.
-4. روی دکمه **Load unpacked** (بارگذاری افزونه باز نشده) کلیک کنید.
-5. این پوشه را انتخاب کنید:
+3. In the top-right, turn on **Developer mode**.
+4. Click **Load unpacked**.
+5. Select this folder:
    ```text
-   c:\Users\Pouiya\Desktop\OmniBridge\chrome-extension
+   <path to the cloned repo>/chrome-extension
    ```
-6. تمام شد! افزونه به مرورگر شما اضافه شد و با رنگ سبز در نوار ابزار شروع به کار می‌کند.
+6. Done! The extension is added to your browser and starts working, shown in green in the toolbar.

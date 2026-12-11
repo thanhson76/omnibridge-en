@@ -335,8 +335,8 @@ class GeminiEngine(AbstractProvider):
         if not at_token:
             _SESSION_CACHE.pop(account_id, None)
             raise AuthError(
-                "کوکی‌های اکانت Google Gemini منقضی شده‌اند.\n"
-                f"لطفاً وارد پنل مدیریت (http://localhost:{settings.port}/admin) ← مدیریت اکانت‌ها شده و کوکی جدید __Secure-1PSIDTS را کپی و ویرایش کنید."
+                "Your Google Gemini account cookies have expired.\n"
+                f"Please open the admin panel (http://localhost:{settings.port}/admin) -> Accounts and copy/edit the new __Secure-1PSIDTS cookie."
             )
 
         if account_id > 0:
@@ -447,7 +447,7 @@ class GeminiEngine(AbstractProvider):
         )
         if not api_key:
             raise ProviderError(
-                "برای ارسال و پردازش تصویر (Vision)، لطفاً یک کلید رایگان Gemini API Key از aistudio.google.com دریافت کرده و در متغیر محیطی GEMINI_API_KEY یا در پنل مدیریت داخل اکانت وارد کنید.", 
+                "To send and process images (Vision), please get a free Gemini API Key from aistudio.google.com and enter it in the GEMINI_API_KEY environment variable or in the account in the admin panel.", 
                 status_code=400
             )
 
@@ -621,9 +621,9 @@ class GeminiEngine(AbstractProvider):
 
                 if resp.status_code in (401, 403):
                     _SESSION_CACHE.pop(account_id, None)
-                    raise AuthError("کوکی‌های جمنای رد شدند. لطفاً آن‌ها را تازه‌سازی کنید.")
+                    raise AuthError("Gemini cookies were rejected. Please refresh them.")
                 if resp.status_code != 200:
-                    raise ProviderError(f"خطای سرور جمنای: {resp.status_code}", retry=True)
+                    raise ProviderError(f"Gemini server error: {resp.status_code}", retry=True)
 
                 # Step 7: Stream and parse response
                 collected = ""
@@ -640,12 +640,12 @@ class GeminiEngine(AbstractProvider):
                             yield new_part
 
                 if last_sent_len == 0:
-                    raise ProviderError("جمنای پاسخی برنگرداند. لطفاً مجدداً تلاش کنید.", retry=True)
+                    raise ProviderError("Gemini returned no response. Please try again.", retry=True)
 
             except (AuthError, RateLimitError, ProviderError):
                 raise
             except Exception as e:
-                raise ProviderError(f"خطا در شبکه جمنای: {e}")
+                raise ProviderError(f"Gemini network error: {e}")
 
     async def stream_chat(
         self,

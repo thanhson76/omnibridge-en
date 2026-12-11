@@ -45,13 +45,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function updateStatus(status, time) {
     if (status === "success") {
-      badge.textContent = "متصل و فعال ✅";
+      badge.textContent = "Connected & active ✅";
       badge.className = "badge badge-green";
     } else if (status === "error") {
-      badge.textContent = "خطا در اتصال ❌";
+      badge.textContent = "Connection error ❌";
       badge.className = "badge badge-red";
     } else {
-      badge.textContent = "در انتظار بررسی ⏳";
+      badge.textContent = "Waiting for check ⏳";
       badge.className = "badge badge-yellow";
     }
 
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const d = new Date(time);
       timeSpan.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     } else {
-      timeSpan.textContent = "هنوز انجام نشده";
+      timeSpan.textContent = "Not done yet";
     }
   }
 
@@ -70,21 +70,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (res && res.gemini) {
       if (res.gemini.hasPsid) {
         dotPsid.className = "dot dot-green";
-        valPsid.textContent = res.gemini.psidPreview || "یافت شد ✅";
+        valPsid.textContent = res.gemini.psidPreview || "Found ✅";
         valPsid.style.color = "#34d399";
       } else {
         dotPsid.className = "dot dot-red";
-        valPsid.textContent = "یافت نشد ❌";
+        valPsid.textContent = "Not found ❌";
         valPsid.style.color = "#ef4444";
       }
 
       if (res.gemini.hasPsidts) {
         dotPsidts.className = "dot dot-green";
-        valPsidts.textContent = res.gemini.psidtsPreview || "یافت شد ✅";
+        valPsidts.textContent = res.gemini.psidtsPreview || "Found ✅";
         valPsidts.style.color = "#34d399";
       } else {
         dotPsidts.className = "dot dot-red";
-        valPsidts.textContent = "یافت نشد ❌";
+        valPsidts.textContent = "Not found ❌";
         valPsidts.style.color = "#ef4444";
       }
     }
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Manual Sync trigger
   syncBtn.addEventListener("click", async () => {
     syncBtn.disabled = true;
-    syncBtn.innerHTML = "<span>⏳</span><span>در حال استخراج و ارسال...</span>";
+    syncBtn.innerHTML = "<span>⏳</span><span>Extracting & sending...</span>";
 
     await chrome.storage.local.set({
       serverUrl: serverInput.value.trim(),
@@ -110,14 +110,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     chrome.runtime.sendMessage({ action: "manual_sync" }, (res) => {
       syncBtn.disabled = false;
-      syncBtn.innerHTML = "<span>🔄</span><span>همگام‌سازی فوری کوکی‌ها</span>";
+      syncBtn.innerHTML = "<span>🔄</span><span>Sync cookies now</span>";
 
       if (res && res.success) {
         updateStatus("success", Date.now());
-        showToast("✅ کوکی‌های جدید با موفقیت به سرور Render ارسال شدند!");
+        showToast("✅ New cookies sent to the server successfully!");
       } else {
         updateStatus("error", Date.now());
-        showToast("❌ ارسال ناموفق بود! لطفاً آدرس سرور یا لاگین جمنای را بررسی کنید.", true);
+        showToast("❌ Send failed! Please check the server address or Gemini login.", true);
       }
     });
   });

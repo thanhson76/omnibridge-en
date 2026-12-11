@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "OmniBridge Auto-Sync",
   "version": "1.1.0",
-  "description": "همگام‌سازی خودکار و پس‌زمینه کوکی‌های Google Gemini و توکن‌های ChatGPT به سرور OmniBridge جهت جلوگیری ۱۰۰٪ از سوختن و انقضای سشن‌ها.",
+  "description": "Automatically sync Google Gemini cookies and ChatGPT tokens to the OmniBridge server in the background, preventing sessions from expiring.",
   "permissions": [
     "cookies",
     "storage",

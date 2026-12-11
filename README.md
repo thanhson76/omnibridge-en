@@ -14,7 +14,7 @@ pinned: false
 <img src="docs/banner.png" alt="Free Gemini Pro API" width="100%">
 
 <br>
-<a href="README.fa.md"><strong>🇮🇷 برای مطالعه راهنمای فارسی اینجا کلیک کنید</strong></a>
+<a href="README.fa.md"><strong>🇮🇷 Click here for the Persian guide</strong></a>
 <br>
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)

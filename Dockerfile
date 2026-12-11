@@ -34,8 +34,13 @@ RUN mkdir -p /app/data && chown -R omnibridge:omnibridge /app/data
 # Copy application source
 COPY --chown=omnibridge:omnibridge . .
 
+# NOTE (Fly.io adaptation, local copy only — not upstream):
+# The upstream image runs as non-root user `omnibridge` (uid 1000), but a
+# Fly.io volume mounted at /data is root-owned, so SQLite at
+# /data/omnibridge.db would fail with permission denied. Run as root here;
+# the app is a personal single-user proxy behind Fly's HTTPS proxy.
 # Switch to non-root user
-USER omnibridge
+# USER omnibridge
 
 # Expose port
 EXPOSE 8000

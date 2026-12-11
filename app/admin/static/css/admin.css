@@ -1,7 +1,7 @@
 /* ==========================================================================
    OmniBridge Admin — World-Class Google-Grade Dark Glassmorphic Design System
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* Color Palette - Deep Space & Cyber Neon */
@@ -53,11 +53,11 @@ html {
 }
 
 body {
-  font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-deep);
   color: var(--text-primary);
   min-height: 100vh;
-  direction: rtl;
+  direction: ltr;
   text-align: right;
   overflow-x: hidden;
   line-height: 1.6;
@@ -367,7 +367,7 @@ p {
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 0.35rem;
-  font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .stat-label {
@@ -663,7 +663,7 @@ tr:hover td {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border-hi);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  direction: rtl;
+  direction: ltr;
   text-align: right;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateY(20px);

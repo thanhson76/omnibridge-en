@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>OmniBridge — پنل مدیریت هوشمند AI Proxy</title>
-  <meta name="description" content="OmniBridge — داشبورد مدیریت پیشرفته پروکسی هوش مصنوعی چند-پروایدر."/>
+  <title>OmniBridge — Smart AI Proxy Admin Panel</title>
+  <meta name="description" content="OmniBridge — Advanced multi-provider AI proxy management dashboard."/>
   <link rel="stylesheet" href="/admin/static/css/admin.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   <style>
@@ -44,18 +44,18 @@
   <div class="login-card">
     <div class="login-logo">
       <h1>⬡ OmniBridge</h1>
-      <p>داشبورد مدیریت هوشمند پروکسی · لطفاً لاگین کنید</p>
+      <p>Smart proxy admin dashboard · Please log in</p>
     </div>
     <div class="form-group">
-      <label for="login-user">نام کاربری</label>
+      <label for="login-user">Username</label>
       <input id="login-user" type="text" placeholder="admin" autocomplete="username" class="ltr"/>
     </div>
     <div class="form-group">
-      <label for="login-pass">رمز عبور</label>
+      <label for="login-pass">Password</label>
       <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" class="ltr"/>
     </div>
     <div id="login-error" style="color:var(--accent-danger);font-size:0.85rem;margin-bottom:1rem;display:none;text-align:center;"></div>
-    <button class="btn btn-primary" style="width:100%" id="login-btn" onclick="doLogin()">ورود به حساب مدیریت</button>
+    <button class="btn btn-primary" style="width:100%" id="login-btn" onclick="doLogin()">Log in to Admin</button>
   </div>
 </div>
 
@@ -66,48 +66,48 @@
   <aside class="sidebar">
     <div class="sidebar-logo">
       <h2>⬡ OmniBridge</h2>
-      <span>مدیریت هوشمند AI Proxy</span>
+      <span>Smart AI Proxy Management</span>
     </div>
     <nav class="nav-section">
-      <div class="nav-label">نمای کلی</div>
+      <div class="nav-label">Overview</div>
       <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        <span>داشبورد اصلی</span>
+        <span>Main Dashboard</span>
       </div>
       <div class="nav-item" data-page="accounts" onclick="showPage('accounts')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span>مدیریت اکانت‌ها</span>
+        <span>Account Management</span>
       </div>
-      <div class="nav-label" style="margin-top:1rem">ابزارها & API</div>
+      <div class="nav-label" style="margin-top:1rem">Tools & API</div>
       <div class="nav-item" data-page="cookies" onclick="showPage('cookies')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        <span>راهنمای استخراج کوکی و توکن</span>
+        <span>Cookie & Token Extraction Guide</span>
       </div>
       <div class="nav-item" data-page="apikeys" onclick="showPage('apikeys')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        <span>کلیدهای دسترسی (API Keys)</span>
+        <span>API Keys</span>
       </div>
       <div class="nav-item" data-page="integration" onclick="showPage('integration')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <span>اتصال به Cursor و نرم‌افزارها</span>
+        <span>Connect to Cursor & Apps</span>
       </div>
       <div class="nav-item" data-page="deployment" onclick="showPage('deployment')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 11 15 14"/></svg>
-        <span>راهنمای دیپلوی و میزبانی</span>
+        <span>Deployment & Hosting Guide</span>
       </div>
       <div class="nav-item" data-page="playground" onclick="showPage('playground')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>محیط تست مدل‌ها (Playground)</span>
+        <span>Model Testing Playground</span>
       </div>
     </nav>
     <div class="sidebar-footer">
       <a href="https://t.me/Config_Vortex55" target="_blank" class="btn btn-primary btn-sm" style="width:100%;margin-bottom:0.6rem;background:linear-gradient(135deg, #0088cc 0%, #00b2ff 100%);border:none;display:flex;align-items:center;justify-content:center;gap:0.4rem;box-shadow:0 0 15px rgba(0,136,204,0.4);text-decoration:none;color:#fff;font-weight:700">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .54-1.42.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.89 8.01-3.45 3.81-1.59 4.6-1.87 5.12-1.88.11 0 .37.03.54.18.14.12.18.28.2.45-.02.07-.02.16-.04.29z"/></svg>
-        <span>کانال Config_Vortex55</span>
+        <span>Config_Vortex55 Channel</span>
       </a>
       <button class="btn btn-secondary btn-sm" onclick="doLogout()" style="width:100%">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        خروج از حساب
+        Log out
       </button>
     </div>
   </aside>
@@ -118,35 +118,35 @@
     <!-- ── PAGE: Dashboard ── -->
     <div id="page-dashboard" class="page active">
       <div class="page-header">
-        <h1>داشبورد اصلی</h1>
-        <p>پایش وضعیت لحظه‌ای درخواست‌ها و سلامتی موتورهای هوش مصنوعی</p>
+        <h1>Main Dashboard</h1>
+        <p>Real-time monitoring of requests and AI engine health</p>
       </div>
 
       <!-- Stats row -->
       <div class="grid grid-4" style="margin-bottom:1.5rem">
         <div class="stat-card">
           <div class="stat-value" id="stat-total">—</div>
-          <div class="stat-label">کل درخواست‌ها (۱ ساعت)</div>
+          <div class="stat-label">Total requests (1 hour)</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="stat-success" style="color:var(--accent-success)">—</div>
-          <div class="stat-label">نرخ پاسخ‌دهی موفق</div>
+          <div class="stat-label">Success rate</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="stat-latency" style="color:var(--accent-warning)">—</div>
-          <div class="stat-label">میانگین زمان تاخیر (Latency)</div>
+          <div class="stat-label">Average latency</div>
         </div>
         <div class="stat-card">
           <div class="stat-value ltr" id="stat-providers" style="color:var(--accent-primary)">—</div>
-          <div class="stat-label">ارائه‌دهندگان فعال</div>
+          <div class="stat-label">Active providers</div>
         </div>
       </div>
 
       <!-- Provider Toggles Card -->
       <div class="card" style="margin-bottom:1.5rem">
         <div class="card-header">
-          <h3>تنظیمات ارائه‌دهندگان فعال (Provider Switches)</h3>
-          <span style="font-size:0.85rem;color:var(--text-muted)">روشن/خاموش کردن سرویس‌ها به صورت لحظه‌ای</span>
+          <h3>Active Provider Settings (Provider Switches)</h3>
+          <span style="font-size:0.85rem;color:var(--text-muted)">Toggle services on/off instantly</span>
         </div>
         <div class="grid grid-3" style="gap:1rem">
           <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-surface);padding:1rem 1.25rem;border-radius:var(--radius-md);border:1px solid var(--glass-border)">
@@ -178,7 +178,7 @@
       <!-- Chart Card -->
       <div class="card">
         <div class="card-header">
-          <h3>نمودار ترافیک و حجم درخواست‌ها</h3>
+          <h3>Traffic & request volume chart</h3>
         </div>
         <div class="chart-container" style="height:320px;position:relative">
           <canvas id="metricsChart"></canvas>
@@ -189,18 +189,18 @@
     <!-- ── PAGE: Accounts ── -->
     <div id="page-accounts" class="page">
       <div class="page-header">
-        <h1>مدیریت مجموعه اکانت‌ها</h1>
-        <p>افزودن و پیکربندی اکانت‌های Gemini، DeepSeek و ChatGPT جهت توزیع بار (Load Balancing)</p>
+        <h1>Account Pool Management</h1>
+        <p>Add and configure Gemini, DeepSeek and ChatGPT accounts for load balancing</p>
       </div>
 
       <div class="grid grid-2" style="margin-bottom:1.5rem">
         <!-- Add Account Card -->
         <div class="card">
           <div class="card-header">
-            <h3>افزودن اکانت جدید</h3>
+            <h3>Add New Account</h3>
           </div>
           <div class="form-group">
-            <label for="acct-provider">ارائه‌دهنده (Provider)</label>
+            <label for="acct-provider">Provider</label>
             <select id="acct-provider" onchange="onProviderSelectChange()">
               <option value="gemini">Google Gemini</option>
               <option value="deepseek">DeepSeek</option>
@@ -208,8 +208,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="acct-label">عنوان یا برچسب شناسه</label>
-            <input id="acct-label" type="text" placeholder="مثلاً: اکانت اصلی #1"/>
+            <label for="acct-label">Title / label</label>
+            <input id="acct-label" type="text" placeholder="e.g. Main account #1"/>
           </div>
 
           <!-- Dynamic cred fields -->
@@ -217,22 +217,22 @@
             <!-- Gemini Fields -->
             <div id="cred-gemini">
               <div class="form-group">
-                <label for="cred-psid">کوکی __Secure-1PSID</label>
+                <label for="cred-psid">Cookie __Secure-1PSID</label>
                 <input id="cred-psid" type="password" placeholder="g.a000BAlB..." class="ltr"/>
               </div>
               <div class="form-group">
-                <label for="cred-psidts">کوکی __Secure-1PSIDTS</label>
+                <label for="cred-psidts">Cookie __Secure-1PSIDTS</label>
                 <input id="cred-psidts" type="password" placeholder="sidts-CjYBP..." class="ltr"/>
               </div>
               <div class="form-group" style="margin-top:1rem; padding:1rem; border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-md); background:rgba(0,0,0,0.15)">
                 <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
                   <input type="checkbox" id="cred-vision-toggle" onchange="document.getElementById('vision-key-wrap').style.display=this.checked?'block':'none'"/>
-                  <span style="font-weight:600; color:var(--accent-primary)">پشتیبانی از پردازش عکس (نیاز به API Key رسمی AI Studio)</span>
+                  <span style="font-weight:600; color:var(--accent-primary)">Image processing support (requires an official AI Studio API key)</span>
                 </label>
                 <div id="vision-key-wrap" style="display:none; margin-top:0.75rem;">
                   <label for="cred-apikey" style="font-size:0.85rem">Google Gemini API Key (AI Studio)</label>
                   <input id="cred-apikey" type="password" placeholder="AIzaSy..." class="ltr"/>
-                  <small style="color:var(--text-muted); display:block; margin-top:0.3rem">اگر کاربر عکسی بفرستد، سیستم به جای کوکی‌ها، از این کلید برای پردازش عکس استفاده می‌کند.</small>
+                  <small style="color:var(--text-muted); display:block; margin-top:0.3rem">If a user sends an image, the system uses this key instead of cookies to process the image.</small>
                 </div>
               </div>
             </div>
@@ -240,41 +240,41 @@
             <!-- DeepSeek Fields -->
             <div id="cred-deepseek" style="display:none">
               <div class="form-group">
-                <label for="cred-ds-token">توکن ورود DeepSeek (userToken)</label>
-                <input id="cred-ds-token" type="password" placeholder="مقدار userToken از LocalStorage یا Authorization Bearer" class="ltr"/>
-                <small style="color:var(--text-muted); display:block; margin-top:0.3rem">از سایت chat.deepseek.com بخش F12 → Application → Local Storage یا کوکی userToken قابل استخراج است.</small>
+                <label for="cred-ds-token">DeepSeek login token (userToken)</label>
+                <input id="cred-ds-token" type="password" placeholder="userToken value from LocalStorage or Authorization Bearer" class="ltr"/>
+                <small style="color:var(--text-muted); display:block; margin-top:0.3rem">You can extract it from chat.deepseek.com via F12 → Application → Local Storage, or from the userToken cookie.</small>
               </div>
             </div>
 
             <!-- ChatGPT Fields -->
             <div id="cred-chatgpt" style="display:none">
               <div class="form-group">
-                <label for="cred-cgp-token">کوکی یا توکن نشست ChatGPT (__Secure-next-auth.session-token)</label>
-                <input id="cred-cgp-token" type="password" placeholder="eyJhbGciOi... یا session token" class="ltr"/>
-                <small style="color:var(--text-muted); display:block; margin-top:0.3rem">از سایت chatgpt.com بخش F12 → Application → Cookies مقدار __Secure-next-auth.session-token را کپی کنید.</small>
+                <label for="cred-cgp-token">ChatGPT session cookie or token (__Secure-next-auth.session-token)</label>
+                <input id="cred-cgp-token" type="password" placeholder="eyJhbGciOi... or session token" class="ltr"/>
+                <small style="color:var(--text-muted); display:block; margin-top:0.3rem">From chatgpt.com, open F12 → Application → Cookies and copy the __Secure-next-auth.session-token value.</small>
               </div>
             </div>
           </div>
 
-          <button class="btn btn-primary" id="save-acct-btn" style="width:100%;margin-top:0.75rem" onclick="addAccount()">ذخیره و ثبت در مجموعه</button>
+          <button class="btn btn-primary" id="save-acct-btn" style="width:100%;margin-top:0.75rem" onclick="addAccount()">Save to Pool</button>
         </div>
 
         <!-- Info / Quick stats Card -->
         <div class="card">
           <div class="card-header">
-            <h3>آمار مجموعه فعال</h3>
+            <h3>Active Pool Stats</h3>
           </div>
           <div style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem">
             <div style="background:var(--bg-surface);padding:1rem;border-radius:var(--radius-md);border:1px solid rgba(99,102,241,0.25);display:flex;justify-content:space-between;align-items:center">
-              <div style="font-size:0.85rem;color:var(--accent-primary);font-weight:600">اکانت‌های Google Gemini</div>
+              <div style="font-size:0.85rem;color:var(--accent-primary);font-weight:600">Google Gemini accounts</div>
               <div style="font-size:1.8rem;font-weight:800" id="gemini-acct-count">0</div>
             </div>
             <div style="background:var(--bg-surface);padding:1rem;border-radius:var(--radius-md);border:1px solid rgba(6,182,212,0.25);display:flex;justify-content:space-between;align-items:center">
-              <div style="font-size:0.85rem;color:var(--accent-secondary);font-weight:600">اکانت‌های DeepSeek</div>
+              <div style="font-size:0.85rem;color:var(--accent-secondary);font-weight:600">DeepSeek accounts</div>
               <div style="font-size:1.8rem;font-weight:800" id="deepseek-acct-count">0</div>
             </div>
             <div style="background:var(--bg-surface);padding:1rem;border-radius:var(--radius-md);border:1px solid rgba(16,185,129,0.25);display:flex;justify-content:space-between;align-items:center">
-              <div style="font-size:0.85rem;color:var(--accent-success);font-weight:600">اکانت‌های ChatGPT</div>
+              <div style="font-size:0.85rem;color:var(--accent-success);font-weight:600">ChatGPT accounts</div>
               <div style="font-size:1.8rem;font-weight:800" id="chatgpt-acct-count">0</div>
             </div>
           </div>
@@ -284,24 +284,24 @@
       <!-- Account Table -->
       <div class="card">
         <div class="card-header">
-          <h3>لیست اکانت‌های موجود</h3>
-          <button class="btn btn-secondary btn-sm" onclick="loadAccounts()">به‌روزرسانی جدول</button>
+          <h3>Existing Accounts</h3>
+          <button class="btn btn-secondary btn-sm" onclick="loadAccounts()">Refresh table</button>
         </div>
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>شناسه</th>
-                <th>ارائه‌دهنده</th>
-                <th>برچسب</th>
-                <th>وضعیت</th>
-                <th>تعداد خطاها</th>
-                <th>آخرین استفاده</th>
-                <th>عملیات‌ها</th>
+                <th>ID</th>
+                <th>Provider</th>
+                <th>Label</th>
+                <th>Status</th>
+                <th>Error count</th>
+                <th>Last used</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="accounts-tbody">
-              <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">در حال بارگذاری لیست...</td></tr>
+              <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Loading list...</td></tr>
             </tbody>
           </table>
         </div>
@@ -311,8 +311,8 @@
     <!-- ── PAGE: Cookie & Token Guide ── -->
     <div id="page-cookies" class="page">
       <div class="page-header">
-        <h1>راهنمای استخراج کوکی‌ها و توکن‌ها</h1>
-        <p>راهنمای گام‌به‌گام و ساده برای استخراج اعتبارنامه‌های Gemini، DeepSeek و ChatGPT</p>
+        <h1>Cookie & Token Extraction Guide</h1>
+        <p>A simple step-by-step guide to extracting Gemini, DeepSeek and ChatGPT credentials</p>
       </div>
 
       <!-- Shortcut Tips Banner -->
@@ -320,12 +320,12 @@
         <div style="display:flex;align-items:center;gap:0.75rem">
           <div style="font-size:1.5rem">⌨️</div>
           <div>
-            <div style="font-weight:700;color:var(--text-primary)">کلید میانبر باز کردن منوی ابزار (DevTools):</div>
-            <div style="font-size:0.85rem;color:var(--text-secondary)">در ویندوز کلید <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">F12</code> یا <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">Ctrl + Shift + I</code> را بزنید. (در مک: <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">Cmd + Option + I</code>)</div>
+            <div style="font-weight:700;color:var(--text-primary)">Shortcut to open DevTools:</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary)">On Windows, press <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">F12</code> or <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">Ctrl + Shift + I</code> . (On Mac: <code class="mono" style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:4px">Cmd + Option + I</code>)</div>
           </div>
         </div>
         <div style="font-size:0.85rem;color:var(--accent-success);background:rgba(16,185,129,0.1);padding:0.4rem 0.8rem;border-radius:var(--radius-full);border:1px solid rgba(16,185,129,0.3)">
-          💡 روش جایگزین: راست‌کلیک روی صفحه وب → گزینه Inspect (بازرسی)
+          💡 Alternative: right-click the web page → Inspect
         </div>
       </div>
 
@@ -333,16 +333,16 @@
         <!-- Gemini Guide -->
         <div class="card">
           <div class="card-header">
-            <h3>🌐 ۱. استخراج کوکی‌های Google Gemini</h3>
+            <h3>🌐 1. Extract Google Gemini cookies</h3>
             <span class="badge badge-blue">Google Gemini</span>
           </div>
           <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">
             <ol style="padding-right:1.2rem">
-              <li>وارد سایت <a href="https://gemini.google.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">gemini.google.com</a> شوید و با اکانت گوگل خود لاگین کنید.</li>
-              <li>کلید <code class="mono">F12</code> را بزنید تا DevTools باز شود.</li>
-              <li>از تب‌های بالا وارد <strong style="color:#fff">Application</strong> شوید.</li>
-              <li>از منوی سمت چپ بخش <strong style="color:#fff">Storage → Cookies → https://gemini.google.com</strong> را انتخاب کنید.</li>
-              <li>دو کوکی با نام‌های <code class="mono">__Secure-1PSID</code> و <code class="mono">__Secure-1PSIDTS</code> را پیدا کرده، روی مقدار (Value) آنها دابل‌کلیک و کپی کنید.</li>
+              <li>Go to <a href="https://gemini.google.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">gemini.google.com</a> and log in with your Google account.</li>
+              <li>Press <code class="mono">F12</code> to open DevTools.</li>
+              <li>From the top tabs, go to <strong style="color:#fff">Application</strong>.</li>
+              <li>From the left menu, select <strong style="color:#fff">Storage → Cookies → https://gemini.google.com</strong>.</li>
+              <li>Find the two cookies named <code class="mono">__Secure-1PSID</code> and <code class="mono">__Secure-1PSIDTS</code>, double-click their Value and copy it.</li>
             </ol>
           </div>
         </div>
@@ -350,16 +350,16 @@
         <!-- DeepSeek Guide -->
         <div class="card">
           <div class="card-header">
-            <h3>🐋 ۲. استخراج توکن DeepSeek (userToken)</h3>
+            <h3>🐋 2. Extract the DeepSeek token (userToken)</h3>
             <span class="badge badge-green">DeepSeek V3 / R1</span>
           </div>
           <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">
             <ol style="padding-right:1.2rem">
-              <li>وارد سایت <a href="https://chat.deepseek.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">chat.deepseek.com</a> شوید و لاگین کنید.</li>
-              <li>کلید <code class="mono">F12</code> را بزنید تا پنجره ابزار توسعه‌دهنده باز شود.</li>
-              <li>وارد تب <strong style="color:#fff">Application</strong> شوید.</li>
-              <li>از منوی سمت چپ، بخش <strong style="color:#fff">Local Storage → https://chat.deepseek.com</strong> را انتخاب کنید.</li>
-              <li>کلید <code class="mono">userToken</code> (یا در بخش Cookies کوکی با نام <code class="mono">userToken</code>) را پیدا کرده و مقدار آن را کپی کنید.</li>
+              <li>Go to <a href="https://chat.deepseek.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">chat.deepseek.com</a> and log in.</li>
+              <li>Press <code class="mono">F12</code> to open the developer tools window.</li>
+              <li>Go to the <strong style="color:#fff">Application</strong> tab.</li>
+              <li>From the left menu, select <strong style="color:#fff">Local Storage → https://chat.deepseek.com</strong>.</li>
+              <li>Find the <code class="mono">userToken</code> key (or the cookie named <code class="mono">userToken</code> under Cookies) and copy its value.</li>
             </ol>
           </div>
         </div>
@@ -367,15 +367,15 @@
         <!-- ChatGPT Guide -->
         <div class="card">
           <div class="card-header">
-            <h3>🟢 ۳. استخراج توکن نشست ChatGPT (__Secure-next-auth.session-token)</h3>
+            <h3>🟢 3. Extract the ChatGPT session token (__Secure-next-auth.session-token)</h3>
             <span class="badge badge-purple">ChatGPT Web</span>
           </div>
           <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">
             <ol style="padding-right:1.2rem">
-              <li>وارد سایت <a href="https://chatgpt.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">chatgpt.com</a> شوید و وارد حساب کاربری خود شوید.</li>
-              <li>کلید <code class="mono">F12</code> را بزنید.</li>
-              <li>وارد تب <strong style="color:#fff">Application</strong> شده و از ستون سمت چپ به <strong style="color:#fff">Cookies → https://chatgpt.com</strong> بروید.</li>
-              <li>کوکی <code class="mono">__Secure-next-auth.session-token</code> را پیدا کرده و مقدار Value آن را کپی کنید.</li>
+              <li>Go to <a href="https://chatgpt.com" target="_blank" style="color:var(--accent-secondary);text-decoration:underline">chatgpt.com</a> and sign in to your account.</li>
+              <li>Press <code class="mono">F12</code>.</li>
+              <li>Go to the <strong style="color:#fff">Application</strong> tab, then in the left column go to <strong style="color:#fff">Cookies → https://chatgpt.com</strong>.</li>
+              <li>Find the <code class="mono">__Secure-next-auth.session-token</code> cookie and copy its Value.</li>
             </ol>
           </div>
         </div>
@@ -385,61 +385,61 @@
     <!-- ── PAGE: API Keys ── -->
     <div id="page-apikeys" class="page">
       <div class="page-header">
-        <h1>مدیریت کلیدهای دسترسی (API Keys)</h1>
-        <p>ساخت کلید اختصاصی جهت استفاده در نرم‌افزارهای Cursor، NextChat، پایتون و...</p>
+        <h1>API Key Management</h1>
+        <p>Create a dedicated key for Cursor, NextChat, Python and more</p>
       </div>
 
       <div class="card" style="margin-bottom:1.5rem; background:rgba(99,102,241,0.05); border:1px solid rgba(99,102,241,0.2)">
         <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem">
           <svg width="20" height="20" fill="none" stroke="var(--accent-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-          <h3 style="margin:0; color:var(--accent-primary); font-size:1rem;">آدرس سرور شما (Base URL برای تنظیمات)</h3>
+          <h3 style="margin:0; color:var(--accent-primary); font-size:1rem;">Your server address (Base URL for setup)</h3>
         </div>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.75rem;">این آدرس را کپی کرده و در قسمت <strong>Base URL</strong> یا <strong>OpenAI Endpoint</strong> نرم‌افزار خود قرار دهید:</p>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.75rem;">Copy this address and paste it into the <strong>Base URL</strong> or <strong>OpenAI Endpoint</strong> field of your app:</p>
         <div style="display:flex; align-items:center; gap:0.75rem">
-          <code id="dynamic-base-url" class="mono ltr" style="font-size:1.05rem; color:var(--text-primary); flex:1; background:var(--bg-deep); padding:0.5rem 0.8rem; border-radius:var(--radius-sm)">در حال محاسبه...</code>
-          <button class="btn btn-secondary btn-sm" onclick="copyBaseUrl()">کپی آدرس</button>
+          <code id="dynamic-base-url" class="mono ltr" style="font-size:1.05rem; color:var(--text-primary); flex:1; background:var(--bg-deep); padding:0.5rem 0.8rem; border-radius:var(--radius-sm)">Calculating...</code>
+          <button class="btn btn-secondary btn-sm" onclick="copyBaseUrl()">Copy address</button>
         </div>
       </div>
 
       <div class="card" style="margin-bottom:1.5rem">
         <div class="card-header">
-          <h3>ساخت کلید API جدید</h3>
+          <h3>Create a New API Key</h3>
         </div>
         <div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
           <div class="form-group" style="flex:1;margin-bottom:0;min-width:260px">
-            <label for="key-label">عنوان یا نام برنامه استفاده‌کننده</label>
-            <input id="key-label" type="text" placeholder="مثلاً: کلید برنامه Cursor Desktop"/>
+            <label for="key-label">Title / name of the app using the key</label>
+            <input id="key-label" type="text" placeholder="e.g. Cursor Desktop app key"/>
           </div>
-          <button class="btn btn-primary" onclick="createKey()">تولید کلید جدید</button>
+          <button class="btn btn-primary" onclick="createKey()">Generate new key</button>
         </div>
 
         <div id="new-key-display" style="display:none;margin-top:1.25rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);padding:1.25rem;border-radius:var(--radius-md)">
-          <div style="font-size:0.85rem;color:var(--accent-success);margin-bottom:0.4rem;font-weight:600">کلید جدید شما آماده است (لطفاً آن را کپی و ذخیره کنید):</div>
+          <div style="font-size:0.85rem;color:var(--accent-success);margin-bottom:0.4rem;font-weight:600">Your new key is ready (please copy and save it):</div>
           <div style="display:flex;align-items:center;gap:0.75rem">
             <code id="new-key-value" class="mono ltr" style="font-size:1.05rem;color:var(--text-primary);flex:1;background:var(--bg-deep);padding:0.5rem 0.8rem;border-radius:var(--radius-sm)"></code>
-            <button class="btn btn-secondary btn-sm" onclick="copyKey()">کپی در کلپ‌بورد</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyKey()">Copy to clipboard</button>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3>کلیدهای دسترسی فعال</h3>
+          <h3>Active API Keys</h3>
         </div>
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>عنوان کلید</th>
-                <th>مقدار کلید API</th>
-                <th>تاریخ ساخت</th>
-                <th>آخرین استفاده</th>
-                <th>وضعیت</th>
-                <th>عملیات</th>
+                <th>Key title</th>
+                <th>API key value</th>
+                <th>Created</th>
+                <th>Last used</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="keys-tbody">
-              <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">در حال بارگذاری...</td></tr>
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -449,45 +449,45 @@
     <!-- ── PAGE: Playground ── -->
     <div id="page-playground" class="page">
       <div class="page-header">
-        <h1>محیط چت و تست زنده مدل‌ها (Playground)</h1>
-        <p>تست زنده مدل‌های Gemini, DeepSeek (با مشاهده زنده فرآیند فکر کردن) و ChatGPT</p>
+        <h1>Live Chat & Model Testing (Playground)</h1>
+        <p>Live testing of Gemini, DeepSeek (with live thinking process) and ChatGPT models</p>
       </div>
 
       <div class="grid grid-3" style="gap:1.5rem">
         <!-- Settings sidebar -->
         <div class="card" style="height:fit-content">
           <div class="card-header">
-            <h3>تنظیمات مدل و پارامترها</h3>
+            <h3>Model & Parameter Settings</h3>
           </div>
           <div class="form-group">
-            <label for="pg-apikey">کلید API</label>
+            <label for="pg-apikey">API key</label>
             <input id="pg-apikey" type="text" placeholder="sk-test" value="sk-test" class="ltr"/>
           </div>
           <div class="form-group">
-            <label for="pg-model">انتخاب مدل</label>
+            <label for="pg-model">Select model</label>
             <select id="pg-model" class="ltr">
-              <option value="">در حال بارگذاری مدل‌ها...</option>
+              <option value="">Loading models...</option>
             </select>
           </div>
           <div class="form-group">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
-              <label for="pg-temp" style="margin-bottom:0">میزان خلاقیت (Temperature)</label>
+              <label for="pg-temp" style="margin-bottom:0">Creativity (Temperature)</label>
               <span class="badge badge-blue mono" id="pg-temp-val">0.7</span>
             </div>
             <input id="pg-temp" type="range" min="0" max="1" step="0.05" value="0.7" oninput="document.getElementById('pg-temp-val').textContent=this.value"/>
           </div>
           <div class="form-group">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
-              <label for="pg-system" style="margin-bottom:0">دستور سیستم (System Prompt)</label>
+              <label for="pg-system" style="margin-bottom:0">System Prompt</label>
             </div>
             <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='تو یک مهندس نرم‌افزار ارشد هستی. کدهای تمیز و بهینه بنویس.'">💻 کدنویسی</button>
-              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='متن را با لحنی بسیار روان و طبیعی به فارسی ترجمه کن.'">🌍 ترجمه</button>
-              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='نکات کلیدی متن را به صورت خلاصه و بولت‌پوینت ارائه بده.'">⚡ خلاصه‌ساز</button>
+              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='You are a senior software engineer. Write clean, optimized code.'">💻 Coding</button>
+              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='Translate the text into English with a very fluent, natural tone.'">🌍 Translate</button>
+              <button class="btn btn-secondary btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem" onclick="document.getElementById('pg-system').value='Summarize the key points of the text as concise bullet points.'">⚡ Summarize</button>
             </div>
-            <textarea id="pg-system" rows="3" placeholder="مثلاً: تو یک دستیار برنامه‌نویسی و تحلیل‌گر ارشد هستی."></textarea>
+            <textarea id="pg-system" rows="3" placeholder="e.g. You are a senior programming assistant and analyst."></textarea>
           </div>
-          <button class="btn btn-secondary btn-sm" style="width:100%" onclick="clearChat()">پاک‌سازی محیط چت</button>
+          <button class="btn btn-secondary btn-sm" style="width:100%" onclick="clearChat()">Clear chat</button>
         </div>
 
         <!-- Chat area -->
@@ -495,17 +495,17 @@
           <div class="chat-container" id="chat-messages">
             <div style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin:auto">
               <div style="font-size:2.5rem;margin-bottom:0.5rem">💬</div>
-              مدل مورد نظر را انتخاب کرده و گفتگو را شروع کنید.
+              Select a model and start chatting.
             </div>
           </div>
           
           <!-- Modern Chat Bar -->
           <div style="display:flex;flex-direction:column;margin-top:1rem;background:var(--bg-deep);border:1px solid var(--glass-border-hi);border-radius:var(--radius-md);padding:0.85rem">
-            <textarea id="chat-input" rows="3" placeholder="پیام خود را تایپ کنید... (Enter برای ارسال، Shift+Enter برای خط جدید)" onkeydown="handleChatKey(event)" style="border:none;background:transparent;resize:none;outline:none;width:100%;font-family:inherit;font-size:0.95rem;color:var(--text-primary)"></textarea>
+            <textarea id="chat-input" rows="3" placeholder="Type your message... (Enter to send, Shift+Enter for a new line)" onkeydown="handleChatKey(event)" style="border:none;background:transparent;resize:none;outline:none;width:100%;font-family:inherit;font-size:0.95rem;color:var(--text-primary)"></textarea>
             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.6rem;margin-top:0.4rem;border-top:1px solid var(--glass-border)">
-              <span style="font-size:0.75rem;color:var(--text-muted)">💡 کلید Enter برای ارسال سریع</span>
+              <span style="font-size:0.75rem;color:var(--text-muted)">💡 Press Enter to send quickly</span>
               <button class="btn btn-primary" id="send-btn" onclick="sendChat()" style="padding:0.5rem 1.4rem">
-                <span>ارسال پیام</span>
+                <span>Send message</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </div>
@@ -517,86 +517,86 @@
     <!-- ── PAGE: Integration ── -->
     <div id="page-integration" class="page">
       <div class="page-header">
-        <h1>راهنمای اتصال به Cursor و نرم‌افزارها</h1>
-        <p>تنظیمات آماده برای کپی و اتصال مستقیم OmniBridge به Cursor، NextChat، پایتون و غیره</p>
+        <h1>Guide to Connecting Cursor & Apps</h1>
+        <p>Ready-to-copy settings to connect OmniBridge directly to Cursor, NextChat, Python and more</p>
       </div>
 
       <!-- Quick Copy Cards -->
       <div class="grid grid-3" style="gap:1.25rem;margin-bottom:1.5rem">
         <div class="card" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.3)">
-          <div style="font-size:0.8rem;color:var(--accent-primary);font-weight:700;margin-bottom:0.4rem">1️⃣ Base URL (آدرس اختصاصی سرور)</div>
-          <code id="dynamic-base-url-integration" class="mono ltr" style="display:block;background:var(--bg-deep);padding:0.6rem 0.8rem;border-radius:6px;font-size:0.95rem;color:#fff;margin-bottom:0.75rem">در حال محاسبه...</code>
-          <button class="btn btn-primary btn-sm" style="width:100%" onclick="copyIntegrationBaseUrl()">کپی Base URL</button>
+          <div style="font-size:0.8rem;color:var(--accent-primary);font-weight:700;margin-bottom:0.4rem">1️⃣ Base URL (your server address)</div>
+          <code id="dynamic-base-url-integration" class="mono ltr" style="display:block;background:var(--bg-deep);padding:0.6rem 0.8rem;border-radius:6px;font-size:0.95rem;color:#fff;margin-bottom:0.75rem">Calculating...</code>
+          <button class="btn btn-primary btn-sm" style="width:100%" onclick="copyIntegrationBaseUrl()">Copy Base URL</button>
         </div>
 
         <div class="card" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3)">
-          <div style="font-size:0.8rem;color:var(--accent-success);font-weight:700;margin-bottom:0.4rem">2️⃣ API Key (کلید پیش‌فرض)</div>
+          <div style="font-size:0.8rem;color:var(--accent-success);font-weight:700;margin-bottom:0.4rem">2️⃣ API Key (default key)</div>
           <code class="mono ltr" style="display:block;background:var(--bg-deep);padding:0.6rem 0.8rem;border-radius:6px;font-size:0.95rem;color:#fff;margin-bottom:0.75rem">sk-test</code>
-          <button class="btn btn-success btn-sm" style="width:100%" onclick="navigator.clipboard.writeText('sk-test');toast('کلید API کپی شد!','success')">کپی API Key</button>
+          <button class="btn btn-success btn-sm" style="width:100%" onclick="navigator.clipboard.writeText('sk-test');toast('API key copied!','success')">Copy API Key</button>
         </div>
 
         <div class="card" style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.3)">
-          <div style="font-size:0.8rem;color:var(--accent-secondary);font-weight:700;margin-bottom:0.4rem">3️⃣ Model ID پیشنهادی</div>
+          <div style="font-size:0.8rem;color:var(--accent-secondary);font-weight:700;margin-bottom:0.4rem">3️⃣ Recommended Model ID</div>
           <code class="mono ltr" style="display:block;background:var(--bg-deep);padding:0.6rem 0.8rem;border-radius:6px;font-size:0.95rem;color:#fff;margin-bottom:0.75rem">gemini-3.6-flash</code>
-          <button class="btn btn-secondary btn-sm" style="width:100%" onclick="navigator.clipboard.writeText('gemini-3.6-flash');toast('شناسه مدل کپی شد!','success')">کپی Model ID</button>
+          <button class="btn btn-secondary btn-sm" style="width:100%" onclick="navigator.clipboard.writeText('gemini-3.6-flash');toast('Model ID copied!','success')">Copy Model ID</button>
         </div>
       </div>
 
       <!-- Models List Card -->
       <div class="card" style="margin-bottom:1.5rem">
         <div class="card-header">
-          <h3>📋 لیست شناسه‌های قابل استفاده در Cursor / NextChat</h3>
+          <h3>📋 Model IDs you can use in Cursor / NextChat</h3>
         </div>
         <div class="grid grid-3" style="gap:1rem">
           <!-- Gemini -->
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-primary)">gemini-2.5-pro</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.5-pro');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.5-pro');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">پرچمدار کدنویسی و استدلال عمیق</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Flagship for coding and deep reasoning</div>
           </div>
 
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-primary)">gemini-2.5-flash</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.5-flash');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.5-flash');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">مدل فوق‌سریع و همه‌کاره گوگل</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Google's ultra-fast all-rounder model</div>
           </div>
 
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-primary)">gemini-2.0-flash-thinking-exp</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.0-flash-thinking-exp');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gemini-2.0-flash-thinking-exp');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">مدل فکری با استدلال گام‌به‌گام</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Thinking model with step-by-step reasoning</div>
           </div>
 
           <!-- DeepSeek -->
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-secondary)">deepseek-chat</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('deepseek-chat');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('deepseek-chat');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">مدل قدرتمند DeepSeek V3</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Powerful DeepSeek V3 model</div>
           </div>
 
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-secondary)">deepseek-reasoner</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('deepseek-reasoner');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('deepseek-reasoner');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">مدل فوق‌استدلالی DeepSeek R1</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Highly-reasoning DeepSeek R1 model</div>
           </div>
 
           <!-- ChatGPT -->
           <div style="background:var(--bg-surface);padding:0.85rem 1.1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
               <strong style="color:var(--accent-success)">gpt-4o</strong>
-              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gpt-4o');toast('کپی شد!','info')">کپی</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('gpt-4o');toast('Copied!','info')">Copy</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted)">مدل اصلی OpenAI GPT-4o</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Main OpenAI GPT-4o model</div>
           </div>
         </div>
       </div>
@@ -604,24 +604,24 @@
       <!-- Step-by-Step Cursor Setup Guide -->
       <div class="card">
         <div class="card-header">
-          <h3>🖥️ راهنمای گام‌به‌گام اتصال در Cursor IDE</h3>
+          <h3>🖥️ Step-by-step guide to connecting in Cursor IDE</h3>
         </div>
         <div style="line-height:1.9;font-size:0.9rem;color:var(--text-secondary)">
           <div style="margin-bottom:0.75rem">
-            <strong style="color:var(--accent-primary)">۱.</strong> نرم‌افزار <strong>Cursor</strong> را باز کرده و وارد <strong>Settings</strong> شوید.
+            <strong style="color:var(--accent-primary)">1.</strong> Open <strong>Cursor</strong> and go to <strong>Settings</strong>.
           </div>
           <div style="margin-bottom:0.75rem">
-            <strong style="color:var(--accent-primary)">۲.</strong> وارد تب <strong>Models</strong> شوید.
+            <strong style="color:var(--accent-primary)">2.</strong> Go to the <strong>Models</strong> tab.
           </div>
           <div style="margin-bottom:0.75rem">
-            <strong style="color:var(--accent-primary)">۳.</strong> در بخش <strong>OpenAI API Key</strong>:
+            <strong style="color:var(--accent-primary)">3.</strong> Under <strong>OpenAI API Key</strong>:
             <ul style="margin-top:0.4rem;padding-right:1.5rem">
-              <li>مقدار API Key را بگذارید: <code class="mono" style="background:var(--bg-deep);padding:0.1rem 0.4rem;border-radius:4px;color:#fff">sk-test</code></li>
-              <li>گزینه <strong>Override OpenAI Base URL</strong> را روشن کرده و آدرس سرور را وارد کنید: <code class="mono" style="background:var(--bg-deep);padding:0.1rem 0.4rem;border-radius:4px;color:#fff">http://localhost:8000/v1</code></li>
+              <li>Enter the API Key value: <code class="mono" style="background:var(--bg-deep);padding:0.1rem 0.4rem;border-radius:4px;color:#fff">sk-test</code></li>
+              <li>Enable <strong>Override OpenAI Base URL</strong> and enter the server address: <code class="mono" style="background:var(--bg-deep);padding:0.1rem 0.4rem;border-radius:4px;color:#fff">http://localhost:8000/v1</code></li>
             </ul>
           </div>
           <div>
-            <strong style="color:var(--accent-primary)">۴.</strong> روی <strong>Add model</strong> کلیک کرده و مدل‌های دلخواه مانند <code class="mono">deepseek-reasoner</code> یا <code class="mono">gemini-3.6-flash</code> را اضافه کنید.
+            <strong style="color:var(--accent-primary)">4.</strong> Click <strong>Add model</strong> and add your preferred models, such as <code class="mono">deepseek-reasoner</code> or <code class="mono">gemini-3.6-flash</code>.
           </div>
         </div>
       </div>
@@ -630,40 +630,40 @@
     <!-- ── PAGE: Deployment ── -->
     <div id="page-deployment" class="page">
       <div class="page-header">
-        <h1>🌐 راهنمای انتشار، دیپلوی و میزبانی (Deployment Guide)</h1>
-        <p>آموزش گام‌به‌گام راه‌اندازی OmniBridge روی سرویس‌های ابری رایگان و سرورهای اختصاصی</p>
+        <h1>🌐 Publishing, Deployment & Hosting Guide</h1>
+        <p>Step-by-step guide to running OmniBridge on free cloud services and dedicated servers</p>
       </div>
 
       <div class="card" style="margin-bottom:1.5rem">
         <div class="card-header" style="border-bottom:1px solid var(--glass-border);padding-bottom:0.75rem;margin-bottom:1.25rem">
           <h3 style="color:var(--accent-success);display:flex;align-items:center;gap:0.5rem">
-            <span>🎁 ۱. دیپلوی روی سرویس‌های ابری ۱۰۰٪ رایگان (Render & Docker)</span>
+            <span>🎁 1. Deploy on 100% free cloud services (Render & Docker)</span>
           </h3>
         </div>
 
         <div class="grid grid-2" style="gap:1.25rem">
           <div style="background:var(--bg-surface-elev);border:1px solid rgba(16,185,129,0.25);border-radius:var(--radius-md);padding:1.25rem">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
-              <strong style="font-size:1.1rem;color:#fff">☁️ Render.com (پیشنهاد اصلی)</strong>
-              <span class="badge badge-green">رایگان + SSL</span>
+              <strong style="font-size:1.1rem;color:#fff">☁️ Render.com (main recommendation)</strong>
+              <span class="badge badge-green">Free + SSL</span>
             </div>
             <p style="font-size:0.85rem;line-height:1.7;margin-bottom:1rem;color:var(--text-secondary)">
-              بهترین پلتفرم رایگان برای اجرای پروکسی‌های FastAPI.
+              The best free platform for running FastAPI proxies.
             </p>
             <ol style="font-size:0.85rem;line-height:1.8;padding-right:1.2rem;color:var(--text-secondary)">
-              <li>پروژه را به ریپوزیتوری <strong>GitHub</strong> خود منتقل کنید.</li>
-              <li>وارد <a href="https://dashboard.render.com" target="_blank" style="color:var(--accent-secondary)">Render.com</a> شده و یک <strong>Web Service</strong> بسازید.</li>
-              <li>در متغیرهای محیطی، <code class="mono">ADMIN_USERNAME</code> و <code class="mono">ADMIN_PASSWORD</code> را تنظیم کنید.</li>
+              <li>Move the project to your <strong>GitHub</strong> repository.</li>
+              <li>Go to <a href="https://dashboard.render.com" target="_blank" style="color:var(--accent-secondary)">Render.com</a> and create a <strong>Web Service</strong>.</li>
+              <li>In the environment variables, set <code class="mono">ADMIN_USERNAME</code> and <code class="mono">ADMIN_PASSWORD</code>.</li>
             </ol>
           </div>
 
           <div style="background:var(--bg-surface-elev);border:1px solid rgba(6,182,212,0.25);border-radius:var(--radius-md);padding:1.25rem">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
-              <strong style="font-size:1.1rem;color:#fff">🐳 Docker و سرور لینوکس (VPS)</strong>
-              <span class="badge badge-blue">سرعت بالا</span>
+              <strong style="font-size:1.1rem;color:#fff">🐳 Docker & Linux server (VPS)</strong>
+              <span class="badge badge-blue">High speed</span>
             </div>
             <p style="font-size:0.85rem;line-height:1.7;margin-bottom:1rem;color:var(--text-secondary)">
-              با یک دستور ساده روی هر سرور اوبونتو یا دبیان اجرا کنید:
+              Run it on any Ubuntu or Debian server with a single command:
             </p>
             <code class="mono ltr" style="display:block;background:var(--bg-deep);padding:0.6rem;border-radius:6px;font-size:0.85rem;color:#fff">
               docker build -t omnibridge .<br/>
@@ -756,14 +756,14 @@ async function doLogin() {
   errDiv.style.display = 'none';
 
   if (!username || !password) {
-    errDiv.textContent = 'لطفاً نام کاربری و رمز عبور را وارد کنید.';
+    errDiv.textContent = 'Please enter your username and password.';
     errDiv.style.display = 'block';
     return;
   }
 
   const btn = $('login-btn');
   btn.disabled = true;
-  btn.textContent = 'در حال ورود...';
+  btn.textContent = 'Logging in...';
 
   try {
     const res = await fetch('/admin/api/login', {
@@ -774,15 +774,15 @@ async function doLogin() {
     if (res.ok) {
       showApp();
     } else {
-      errDiv.textContent = 'نام کاربری یا رمز عبور اشتباه است.';
+      errDiv.textContent = 'Incorrect username or password.';
       errDiv.style.display = 'block';
     }
   } catch(e) {
-    errDiv.textContent = 'خطا در برقراری ارتباط با سرور.';
+    errDiv.textContent = 'Error connecting to the server.';
     errDiv.style.display = 'block';
   } finally {
     btn.disabled = false;
-    btn.textContent = 'ورود به حساب مدیریت';
+    btn.textContent = 'Log in to Admin';
   }
 }
 
@@ -850,7 +850,7 @@ function renderChart(timeseries) {
   const ctx = $('metricsChart').getContext('2d');
   const labels = timeseries.map(t => {
     const minutesAgo = (timeseries.length - 1 - timeseries.indexOf(t));
-    if (minutesAgo === 0) return 'هم‌اکنون';
+    if (minutesAgo === 0) return 'just now';
     return `-${minutesAgo}min`;
   });
   const data = timeseries.map(t => t.requests || 0);
@@ -860,9 +860,9 @@ function renderChart(timeseries) {
   metricsChart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: labels.length ? labels : ['۰', '۱۵', '۳۰', '۴۵'],
+      labels: labels.length ? labels : ['0', '15', '30', '45'],
       datasets: [{
-        label: 'حجم درخواست‌ها',
+        label: 'Request volume',
         data: data.length ? data : [0, 0, 0, 0],
         borderColor: '#6366f1',
         backgroundColor: 'rgba(99,102,241,0.12)',
@@ -893,14 +893,14 @@ async function toggleProvider(provider) {
     const res = await apiCall('POST', `/admin/api/providers/${provider}/toggle`, { enabled: newState });
     if (res.ok) {
       if (el) el.classList.toggle('on', newState);
-      toast(`وضعیت ${provider} به ${newState ? 'فعال' : 'غیرفعال'} تغییر یافت`, 'success');
+      toast(`Status of ${provider} changed to ${newState ? 'Active' : 'Inactive'}`, 'success');
       loadDashboard();
     } else {
       const d = await res.json();
-      toast(d.detail || 'خطا در تغییر وضعیت ارائه‌دهنده', 'error');
+      toast(d.detail || 'Error changing provider status', 'error');
     }
   } catch(e) {
-    toast('خطا در ارتباط با سرور: ' + e, 'error');
+    toast('Server connection error: ' + e, 'error');
   }
 }
 
@@ -942,9 +942,9 @@ async function editAccount(id) {
   }
   
   const btn = document.getElementById('save-acct-btn');
-  btn.textContent = 'ویرایش و بروزرسانی اکانت';
+  btn.textContent = 'Edit & update account';
   btn.setAttribute('data-edit-id', id);
-  toast(`اکانت #${id} برای ویرایش بارگذاری شد`, 'info');
+  toast(`Account #${id} loaded for editing`, 'info');
 }
 
 async function addAccount() {
@@ -958,20 +958,20 @@ async function addAccount() {
   if (provider === 'gemini') {
     const psid   = $('cred-psid').value.trim();
     const psidts = $('cred-psidts').value.trim();
-    if (!psid) { toast('لطفاً کوکی __Secure-1PSID را وارد کنید', 'error'); return; }
+    if (!psid) { toast('Please enter the __Secure-1PSID cookie', 'error'); return; }
     credentials = { secure_1psid: psid, secure_1psidts: psidts };
     if ($('cred-vision-toggle').checked) {
       const apiKey = $('cred-apikey').value.trim();
-      if (!apiKey) { toast('لطفاً کلید API را برای پشتیبانی از عکس وارد کنید', 'error'); return; }
+      if (!apiKey) { toast('Please enter the API key for image support', 'error'); return; }
       credentials.api_key = apiKey;
     }
   } else if (provider === 'deepseek') {
     const token = $('cred-ds-token').value.trim();
-    if (!token) { toast('لطفاً توکن userToken دیپ‌سیک را وارد کنید', 'error'); return; }
+    if (!token) { toast('Please enter the DeepSeek userToken', 'error'); return; }
     credentials = { userToken: token };
   } else if (provider === 'chatgpt') {
     const token = $('cred-cgp-token').value.trim();
-    if (!token) { toast('لطفاً توکن نشست یا access token چت‌جی‌پی‌تی را وارد کنید', 'error'); return; }
+    if (!token) { toast('Please enter the ChatGPT session or access token', 'error'); return; }
     credentials = { session_token: token };
   }
 
@@ -984,16 +984,16 @@ async function addAccount() {
     }
 
     if (res.ok) {
-      toast(editId ? 'اکانت با موفقیت ویرایش شد!' : 'اکانت جدید با موفقیت اضافه شد!', 'success');
+      toast(editId ? 'Account edited successfully!' : 'New account added successfully!', 'success');
       $('acct-label').value='';
       $('cred-fields').querySelectorAll('input').forEach(i=>i.value='');
-      btn.textContent = 'ذخیره و ثبت در مجموعه';
+      btn.textContent = 'Save to Pool';
       btn.removeAttribute('data-edit-id');
       loadAccounts();
     } else {
-      const d = await res.json(); toast(d.detail||'عملیات ناموفق بود', 'error');
+      const d = await res.json(); toast(d.detail||'Operation failed', 'error');
     }
-  } catch(e) { toast('خطا: '+e, 'error'); }
+  } catch(e) { toast('Error: '+e, 'error'); }
 }
 
 async function loadAccounts() {
@@ -1011,18 +1011,18 @@ async function loadAccounts() {
         <td>${a.id}</td>
         <td><span class="badge badge-blue">${a.provider}</span></td>
         <td>${a.label||'-'}</td>
-        <td>${a.enabled ? '<span class="badge badge-green">فعال</span>' : '<span class="badge badge-red">غیرفعال</span>'}</td>
+        <td>${a.enabled ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-red">Inactive</span>'}</td>
         <td>${a.fail_count||0}</td>
         <td>${formatDate(a.last_used)}</td>
         <td style="display:flex;gap:0.4rem;flex-wrap:wrap">
-          <button class="btn btn-success btn-sm" onclick="testAccount(${a.id}, this)">تست اتصال</button>
-          <button class="btn btn-secondary btn-sm" onclick="editAccount(${a.id})">ویرایش</button>
-          <button class="btn btn-secondary btn-sm" onclick="toggleAccount(${a.id},${!a.enabled})">${a.enabled?'غیرفعال':'فعال‌سازی'}</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteAccount(${a.id})">حذف</button>
+          <button class="btn btn-success btn-sm" onclick="testAccount(${a.id}, this)">Test connection</button>
+          <button class="btn btn-secondary btn-sm" onclick="editAccount(${a.id})">Edit</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleAccount(${a.id},${!a.enabled})">${a.enabled?'Inactive':'Activate'}</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteAccount(${a.id})">Delete</button>
         </td>
       </tr>`;
     });
-    $('accounts-tbody').innerHTML = rows.join('')||`<tr><td colspan="7" style="text-align:center;color:var(--text-muted)">هنوز اکانتی ثبت نشده است.</td></tr>`;
+    $('accounts-tbody').innerHTML = rows.join('')||`<tr><td colspan="7" style="text-align:center;color:var(--text-muted)">No accounts registered yet.</td></tr>`;
     
     if ($('gemini-acct-count')) $('gemini-acct-count').textContent = gCount;
     if ($('deepseek-acct-count')) $('deepseek-acct-count').textContent = dsCount;
@@ -1044,19 +1044,19 @@ async function testAccount(id, btn) {
   const origText = btn ? btn.textContent : '';
   if (btn) {
     btn.disabled = true;
-    btn.textContent = '⏳ در حال تست...';
+    btn.textContent = '⏳ Testing...';
   }
-  toast('در حال تست اعتبار و اتصال به ارائه‌دهنده...', 'info');
+  toast('Testing credentials and provider connection...', 'info');
   try {
     const res = await apiCall('POST', `/admin/api/accounts/${id}/test`);
     const d = await res.json();
     if (d.success) {
-      toast('✅ اتصال با موفقیت برقرار شد و اکانت فعال است!', 'success');
+      toast('✅ Connection established successfully, account is active!', 'success');
     } else {
-      toast(`❌ تست اتصال ناموفق: ${d.error || 'خطای نامشخص'}`, 'error');
+      toast(`❌ Connection test failed: ${d.error || 'Unknown error'}`, 'error');
     }
   } catch(e) {
-    toast(`❌ خطای شبکه: ${e}`, 'error');
+    toast(`❌ Network error: ${e}`, 'error');
   } finally {
     if (btn) {
       btn.disabled = false;
@@ -1071,9 +1071,9 @@ async function toggleAccount(id, enabled) {
 }
 
 async function deleteAccount(id) {
-  if (!confirm('آیا از حذف این اکانت اطمینان دارید؟')) return;
+  if (!confirm('Are you sure you want to delete this account?')) return;
   await apiCall('DELETE', `/admin/api/accounts/${id}`);
-  toast('اکانت حذف شد', 'info');
+  toast('Account deleted', 'info');
   loadAccounts();
 }
 
@@ -1092,16 +1092,16 @@ async function loadKeys() {
     }
     const rows = keys.filter(k=>!k.revoked).map(k => `<tr>
       <td>${k.label||'-'}</td>
-      <td><span class="mono ltr" style="cursor:pointer;" onclick="copySpecificKey('${k.key_value}')" title="برای کپی کلیک کنید">${maskKey(k.key_value)}</span></td>
+      <td><span class="mono ltr" style="cursor:pointer;" onclick="copySpecificKey('${k.key_value}')" title="Click to copy">${maskKey(k.key_value)}</span></td>
       <td>${formatDate(k.created_at)}</td>
       <td>${formatDate(k.last_used)}</td>
-      <td><span class="badge badge-green">فعال</span></td>
+      <td><span class="badge badge-green">Active</span></td>
       <td>
-        <button class="btn btn-secondary btn-sm" style="margin-left:4px" onclick="copySpecificKey('${k.key_value}')">کپی</button>
-        <button class="btn btn-danger btn-sm" onclick="revokeKey(${k.id})">لغو</button>
+        <button class="btn btn-secondary btn-sm" style="margin-left:4px" onclick="copySpecificKey('${k.key_value}')">Copy</button>
+        <button class="btn btn-danger btn-sm" onclick="revokeKey(${k.id})">Revoke</button>
       </td>
     </tr>`);
-    $('keys-tbody').innerHTML = rows.join('')||`<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">هیچ کلید فعالی وجود ندارد.</td></tr>`;
+    $('keys-tbody').innerHTML = rows.join('')||`<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No active keys.</td></tr>`;
   } catch(e) { console.error(e); }
 }
 
@@ -1113,31 +1113,31 @@ async function createKey() {
     $('new-key-display').style.display='block';
     $('new-key-value').textContent = d.key;
     $('key-label').value='';
-    toast('کلید API جدید با موفقیت ساخته شد!', 'success');
+    toast('New API key created successfully!', 'success');
     loadKeys();
-  } else { toast('خطا در ساخت کلید API', 'error'); }
+  } else { toast('Error creating API key', 'error'); }
 }
 
 function copyKey() {
   navigator.clipboard.writeText($('new-key-value').textContent);
-  toast('کلید API کپی شد!', 'success');
+  toast('API key copied!', 'success');
 }
 
 function copyBaseUrl() {
   const el = document.getElementById('dynamic-base-url');
   if(!el) return;
   navigator.clipboard.writeText(el.textContent).then(() => {
-    toast('آدرس سرور با موفقیت کپی شد', 'success');
+    toast('Server address copied successfully', 'success');
   }).catch(() => {
-    toast('خطا در کپی آدرس', 'error');
+    toast('Error copying address', 'error');
   });
 }
 
 function copySpecificKey(val) {
   navigator.clipboard.writeText(val).then(() => {
-    toast('کلید با موفقیت کپی شد', 'success');
+    toast('Key copied successfully', 'success');
   }).catch(() => {
-    toast('خطا در کپی کلید', 'error');
+    toast('Error copying key', 'error');
   });
 }
 
@@ -1145,16 +1145,16 @@ function copyIntegrationBaseUrl() {
   const el = document.getElementById('dynamic-base-url-integration');
   if(!el) return;
   navigator.clipboard.writeText(el.textContent).then(() => {
-    toast('آدرس Base URL کپی شد!', 'success');
+    toast('Base URL copied!', 'success');
   }).catch(() => {
-    toast('خطا در کپی آدرس', 'error');
+    toast('Error copying address', 'error');
   });
 }
 
 async function revokeKey(id) {
-  if (!confirm('آیا از لغو این کلید اطمینان دارید؟ این عمل غیرقابل بازگشت است.')) return;
+  if (!confirm('Are you sure you want to revoke this key? This action cannot be undone.')) return;
   await apiCall('DELETE', `/admin/api/keys/${id}`);
-  toast('کلید لغو شد', 'info');
+  toast('Key revoked', 'info');
   $('new-key-display').style.display='none';
   loadKeys();
 }
@@ -1177,7 +1177,7 @@ let chatHistory = [];
 function clearChat() {
   chatHistory = [];
   $('chat-messages').innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin:auto">
-    <div style="font-size:2.5rem;margin-bottom:0.5rem">💬</div>مدل را انتخاب کرده و گفتگو را شروع کنید.</div>`;
+    <div style="font-size:2.5rem;margin-bottom:0.5rem">💬</div>Select a model and start chatting.</div>`;
 }
 
 function appendMessage(role, content) {
@@ -1205,7 +1205,7 @@ async function sendChat() {
   const temp   = parseFloat($('pg-temp').value);
   const system = $('pg-system').value.trim();
 
-  if (!apiKey) { toast('لطفاً یک کلید API وارد کنید', 'error'); return; }
+  if (!apiKey) { toast('Please enter an API key', 'error'); return; }
 
   $('chat-input').value='';
   $('send-btn').disabled = true;
@@ -1243,14 +1243,14 @@ async function sendChat() {
     });
 
     if (!response.ok) {
-      let errMsg = 'خطای نامشخص';
+      let errMsg = 'Unknown error';
       try {
         const errData = await response.json();
         errMsg = errData.detail || errData.error?.message || errMsg;
       } catch(e) {
-        errMsg = `کد خطا: ${response.status}`;
+        errMsg = `Error code: ${response.status}`;
       }
-      bubble.innerHTML = `<span style="color:var(--accent-danger)">خطا (${response.status}): ${errMsg}</span>`;
+      bubble.innerHTML = `<span style="color:var(--accent-danger)">Error (${response.status}): ${errMsg}</span>`;
       return;
     }
 
@@ -1276,7 +1276,7 @@ async function sendChat() {
           const chunk = JSON.parse(raw);
           if (chunk.error && (chunk.error.message || chunk.error.detail)) {
             const errTxt = chunk.error.message || chunk.error.detail;
-            bubble.innerHTML = `<span style="color:var(--accent-danger)">خطا: ${errTxt}</span>`;
+            bubble.innerHTML = `<span style="color:var(--accent-danger)">Error: ${errTxt}</span>`;
             done = true;
             break;
           }
@@ -1289,7 +1289,7 @@ async function sendChat() {
                 thinkElem = document.createElement('details');
                 thinkElem.className = 'thinking-accordion';
                 thinkElem.open = true;
-                thinkElem.innerHTML = `<summary>🧠 در حال تفکر (Thinking Process)...</summary><div class="thinking-accordion-body"></div>`;
+                thinkElem.innerHTML = `<summary>🧠 Thinking...</summary><div class="thinking-accordion-body"></div>`;
                 bubble.prepend(thinkElem);
               }
               thinkElem.querySelector('.thinking-accordion-body').textContent = fullThinking;
@@ -1317,18 +1317,18 @@ async function sendChat() {
       const copyBtn = document.createElement('button');
       copyBtn.className = 'btn btn-secondary btn-sm';
       copyBtn.style.cssText = 'margin-top:0.5rem;font-size:0.75rem;padding:0.25rem 0.6rem';
-      copyBtn.textContent = '📋 کپی پاسخ';
+      copyBtn.textContent = '📋 Copy answer';
       copyBtn.onclick = () => {
         navigator.clipboard.writeText(fullText);
-        copyBtn.textContent = '✅ کپی شد!';
-        setTimeout(() => copyBtn.textContent = '📋 کپی پاسخ', 2000);
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => copyBtn.textContent = '📋 Copy answer', 2000);
       };
       bubble.appendChild(copyBtn);
-    } else if (!bubble.innerHTML.includes('خطا')) {
-      bubble.innerHTML = `<span style="color:var(--accent-danger)">خطا: پاسخی از ارائه‌دهنده دریافت نشد. لطفاً از اعتبار کوکی/توکن مطمئن شوید.</span>`;
+    } else if (!bubble.innerHTML.includes('Error')) {
+      bubble.innerHTML = `<span style="color:var(--accent-danger)">Error: No response received from the provider. Please check your cookie/token.</span>`;
     }
   } catch(e) {
-    bubble.innerHTML = `<span style="color:var(--accent-danger)">خطای شبکه: ${e.message}</span>`;
+    bubble.innerHTML = `<span style="color:var(--accent-danger)">Network error: ${e.message}</span>`;
   } finally {
     $('send-btn').disabled = false;
     $('chat-input').focus();

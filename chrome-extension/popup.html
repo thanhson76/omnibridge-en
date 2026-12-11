@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <title>OmniBridge Auto-Sync</title>
@@ -235,7 +235,7 @@
         <img src="icons/icon48.png" alt="Logo" />
       </div>
       <div>
-        <h1>همگام‌ساز خودکار کوکی</h1>
+        <h1>Automatic Cookie Sync</h1>
       </div>
     </div>
     <span class="version">v1.1</span>
@@ -244,52 +244,52 @@
   <!-- Status Card -->
   <div class="status-card">
     <div class="status-row">
-      <span class="status-label">وضعیت اتصال به سرور:</span>
-      <span id="sync-badge" class="badge badge-yellow">در حال بررسی...</span>
+      <span class="status-label">Server connection status:</span>
+      <span id="sync-badge" class="badge badge-yellow">Checking...</span>
     </div>
     <div class="status-row">
-      <span class="status-label">آخرین سینک موفق:</span>
+      <span class="status-label">Last successful sync:</span>
       <span id="last-sync-time" style="color: #cbd5e1; direction: ltr; font-size: 11px;">-</span>
     </div>
   </div>
 
   <!-- Detected Cookies in Browser -->
-  <div class="section-title">وضعیت کوکی‌های موجود در مرورگر شما</div>
+  <div class="section-title">Status of cookies in your browser</div>
   <div class="cookie-list">
     <div class="cookie-item">
       <div class="cookie-name">
         <span id="dot-psid" class="dot dot-red"></span>
         <span>__Secure-1PSID</span>
       </div>
-      <span id="val-psid" style="font-size: 10px; color: var(--text-muted); direction: ltr;">یافت نشد</span>
+      <span id="val-psid" style="font-size: 10px; color: var(--text-muted); direction: ltr;">Not found</span>
     </div>
     <div class="cookie-item">
       <div class="cookie-name">
         <span id="dot-psidts" class="dot dot-red"></span>
         <span>__Secure-1PSIDTS</span>
       </div>
-      <span id="val-psidts" style="font-size: 10px; color: var(--text-muted); direction: ltr;">یافت نشد</span>
+      <span id="val-psidts" style="font-size: 10px; color: var(--text-muted); direction: ltr;">Not found</span>
     </div>
     <div style="margin-top: 3px; display: flex; justify-content: flex-end;">
-      <a class="open-link" id="link-open-gemini">🔗 باز کردن gemini.google.com</a>
+      <a class="open-link" id="link-open-gemini">🔗 Open gemini.google.com</a>
     </div>
   </div>
 
   <!-- Server Config -->
   <div class="form-group">
-    <label for="server-url">آدرس سرور OmniBridge (Render):</label>
+    <label for="server-url">OmniBridge server address:</label>
     <input id="server-url" type="text" placeholder="https://free-gemini-pro-api-me28.onrender.com" />
   </div>
 
   <div class="form-group">
-    <label for="api-key">کلید امنیتی API Key:</label>
+    <label for="api-key">API Key:</label>
     <input id="api-key" type="password" placeholder="sk-omni-..." />
   </div>
 
   <!-- Sync Button -->
   <button id="sync-btn" class="btn-sync">
     <span>🔄</span>
-    <span>همگام‌سازی فوری کوکی‌ها</span>
+    <span>Sync cookies now</span>
   </button>
 
   <div id="toast-msg"></div>
